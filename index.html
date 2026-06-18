@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="A brutal field guide to Yusuf, full-time ragebaiter, part-time clown." />
+<title>Yusuf: Ragebaiting Clown (Official)</title>
+<style>
+  :root{
+    --bg:#0a0710; --surface:#16101f; --surface2:#201730; --line:#2e2440;
+    --text:#f3eefb; --muted:#9a8fb5;
+    --rage:#ff2b2b; --rage2:#ff7a2d; --accent:#ffd23d; --cool:#5ee6c4;
+    --grad:linear-gradient(120deg,#ff2b2b,#ff7a2d 55%,#ffd23d);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--text); background:var(--bg); line-height:1.6; overflow-x:hidden;
+    background-image:
+      radial-gradient(720px 400px at 85% -5%, rgba(255,43,43,.22), transparent 60%),
+      radial-gradient(620px 360px at 4% 12%, rgba(255,122,45,.13), transparent 60%);
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  header.nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(10,7,16,.74);border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:900;letter-spacing:-.02em}
+  .brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav a.link{color:var(--muted);font-size:.9rem;font-weight:600;margin-left:18px}
+  .nav a.link:hover{color:var(--text)}
+  @media(max-width:640px){.nav a.link{display:none}}
+
+  .hero{padding:72px 0 40px;text-align:center;position:relative}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;
+    text-transform:uppercase;color:#0a0710;background:var(--rage);
+    padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
+  h1{font-size:clamp(2.4rem,8vw,5rem);line-height:.96;margin:.4em 0 .2em;font-weight:900;letter-spacing:-.03em}
+  h1 .rage{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 44px rgba(255,43,43,.3)}
+  .sub{max-width:640px;margin:0 auto;color:var(--muted);font-size:1.12rem}
+
+  /* meter */
+  .meter-card{margin:34px auto 0;max-width:560px;background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:22px}
+  .meter-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+  .meter-pct{font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .meter-track{height:16px;background:#0a0710;border-radius:999px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  .meter-fill{height:100%;width:0;border-radius:999px;background:var(--grad);
+    transition:width 2.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 20px rgba(255,43,43,.6)}
+  .meter-note{color:var(--muted);font-size:.85rem;margin-top:10px}
+
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;letter-spacing:-.02em;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 26px;max-width:660px}
+
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;
+    transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--rage)}
+  .card .tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rage2)}
+  .card h3{margin:.3em 0 .35em;font-size:1.15rem}
+  .card p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* L counter */
+  .lcounter{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+  .lbig{font-size:clamp(3rem,12vw,6rem);font-weight:900;line-height:1;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:2.5ch}
+  .lcounter p{margin:0;color:var(--muted);max-width:340px;text-align:left}
+
+  /* generator */
+  .gen{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+  .gen-out{font-size:clamp(1.2rem,3.4vw,1.8rem);font-weight:800;min-height:3.4em;
+    display:flex;align-items:center;justify-content:center;padding:8px 4px;transition:opacity .12s}
+  .gen-out .q{color:var(--accent)}
+  .btn{cursor:pointer;border:none;font-weight:800;color:#0a0710;background:var(--grad);
+    padding:14px 26px;border-radius:999px;font-size:1rem;box-shadow:0 8px 24px -8px rgba(255,43,43,.75);
+    transition:transform .12s ease,filter .12s ease}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .btn:active{transform:translateY(0)}
+
+  /* bingo */
+  .bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .cell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;
+    min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-weight:700;font-size:.9rem;cursor:pointer;user-select:none;transition:.15s}
+  .cell:hover{border-color:var(--rage2)}
+  .cell.on{background:var(--grad);color:#0a0710;border-color:transparent;transform:scale(.98)}
+  .bingo-msg{margin-top:14px;font-weight:800;color:var(--cool);min-height:1.4em;text-align:center}
+
+  /* verdict */
+  .cert{background:
+      repeating-linear-gradient(45deg,rgba(255,43,43,.07),rgba(255,43,43,.07) 10px,transparent 10px,transparent 20px),
+      var(--surface);
+    border:2px dashed var(--rage);border-radius:18px;padding:34px;text-align:center}
+  .cert .seal{font-size:3rem}
+  .cert h3{font-size:1.6rem;margin:.2em 0}
+  .cert p{color:var(--muted);margin:.2em auto;max-width:540px}
+  .cert .sig{margin-top:18px;font-style:italic;color:var(--muted)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+  .disclaimer{max-width:660px;margin:0 auto 14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><b>Yusuf.</b> <span style="color:var(--muted);font-weight:600">the clown files</span></div>
+    <nav>
+      <a class="link" href="#exhibits">Exhibits</a>
+      <a class="link" href="#ls">The L's</a>
+      <a class="link" href="#generator">Hot Takes</a>
+      <a class="link" href="#bingo">Bingo</a>
+      <a class="link" href="#cert">Verdict</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none">
+    <span class="kicker">Ratio'd into the ground since birth</span>
+    <h1>Yusuf is a<br><span class="rage">Ragebaiting Clown</span></h1>
+    <p class="sub">A full-time attention beggar who has never had a thought worth typing, never won an argument he started, and never once realised everyone's just laughing <i>at</i> him.</p>
+
+    <div class="meter-card">
+      <div class="meter-top"><span>Ragebait-O-Meter™</span><span class="meter-pct" id="pct">0%</span></div>
+      <div class="meter-track"><div class="meter-fill" id="fill"></div></div>
+      <div class="meter-note">Reading exceeded the scale. The needle quit. So did his last three friends.</div>
+    </div>
+  </section>
+
+  <section id="exhibits">
+    <h2>The Evidence</h2>
+    <p class="lead">A man so predictable you could set a clock by his desperation. Submitted without sympathy:</p>
+    <div class="grid">
+      <div class="card"><div class="tag">Exhibit A</div><h3>Begs for attention</h3><p>Posts a take he doesn't believe, then refreshes for two hours like the notifications are oxygen. They're not. He still can't breathe.</p></div>
+      <div class="card"><div class="tag">Exhibit B</div><h3>"Just asking questions"</h3><p>He's not asking. He's never asked. He just wants you mad because it's the only way anyone interacts with him.</p></div>
+      <div class="card"><div class="tag">Exhibit C</div><h3>Opinions: worthless</h3><p>Every hot take cooked at room temperature. Says something insane, calls it "a discussion," loses the discussion, calls it "a joke."</p></div>
+      <div class="card"><div class="tag">Exhibit D</div><h3>The "🤨" reply</h3><p>Can't form a sentence so he points at one. The intellectual ceiling is an emoji and he's still hitting his head on it.</p></div>
+      <div class="card"><div class="tag">Exhibit E</div><h3>Always the same</h3><p>NPC dialogue. You've heard every "controversial" take three times. The man has the range of a broken doorbell.</p></div>
+      <div class="card"><div class="tag">Exhibit F</div><h3>Loses, then "/s"</h3><p>Gets dismantled, immediately discovers it was satire all along. The bravest retreat in recorded history.</p></div>
+    </div>
+  </section>
+
+  <section id="ls">
+    <h2>The L Counter</h2>
+    <p class="lead">Live tally of arguments Yusuf has started and immediately lost. Click it. It only goes up.</p>
+    <div class="lcounter">
+      <div class="lbig" id="lnum">0</div>
+      <p id="lmsg">He started another one. Tap the L to keep score. The number is the only thing about him that grows.</p>
+    </div>
+    <div style="text-align:center;margin-top:16px"><button class="btn" id="lbtn">Give him an L 💀</button></div>
+  </section>
+
+  <section id="generator">
+    <h2>Yusuf Hot-Take Generator</h2>
+    <p class="lead">Can't tell a real Yusuf opinion from random noise? Don't worry — neither can he. Smash the button.</p>
+    <div class="gen">
+      <div class="gen-out" id="takeOut">“Press the button to watch him reach.”</div>
+      <button class="btn" id="genBtn">Generate cope 🔥</button>
+    </div>
+  </section>
+
+  <section id="bingo">
+    <h2>Ragebait Bingo</h2>
+    <p class="lead">Tap a square every time he does it. You'll get a line in under five minutes — he's that predictable.</p>
+    <div class="bingo" id="bingo"></div>
+    <div class="bingo-msg" id="bingoMsg"></div>
+  </section>
+
+  <section id="cert">
+    <h2>The Verdict</h2>
+    <p class="lead">After a thorough review (everyone agreed instantly), the committee returned a unanimous ruling.</p>
+    <div class="cert">
+      <div class="seal">🤡</div>
+      <h3>Guilty on all counts</h3>
+      <p><b>Yusuf</b> is hereby declared a <b>Ragebaiting Clown of the Highest Order</b> — for a lifetime of starting fights nobody asked for, winning none, and mistaking being ignored for being interesting.</p>
+      <p class="sig">Signed unanimously by everyone who's ever muted the group chat because of him.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      ⚠️ <b>For the record:</b> this is a roast page made about a mate called Yusuf — savage, but it's comedy, not a court filing. No real claims here, just bants. Different Yusuf? Then this isn't about you, relax.
+    </div>
+    A public service. He had it coming.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  window.addEventListener("load", function(){
+    var target = 100;
+    setTimeout(function(){
+      document.getElementById("fill").style.width = target + "%";
+      var el = document.getElementById("pct"), cur = 0;
+      var iv = setInterval(function(){
+        cur += target/55;
+        if(cur >= target){ cur = target; clearInterval(iv);
+          el.textContent = "100% 💀"; return; }
+        el.textContent = cur.toFixed(0) + "%";
+      }, 36);
+    }, 250);
+  });
+
+  // L counter
+  var lnum = 0, ln = document.getElementById("lnum"), lm = document.getElementById("lmsg");
+  var lmsgs = [
+    "Another one. He thinks he's winning.","He logged off to 'recharge'. He's losing.",
+    "Quote-tweeted himself for backup. Still an L.","Called it satire. Counts double.",
+    "Blocked the guy winning. Coward's L.","Said 'we'll see who's laughing.' We saw."
+  ];
+  document.getElementById("lbtn").addEventListener("click", function(){
+    lnum++; ln.textContent = lnum;
+    lm.textContent = lmsgs[Math.floor(Math.random()*lmsgs.length)];
+  });
+
+  // Hot-take generator
+  var openers = ["Hot take:","Unpopular opinion (it's not):","Just asking, but","Controversial, but","Genuinely think","Nobody's brave enough to say it but I will:"];
+  var subjects = ["cereal","brunch","Tuesdays","sleep","the group chat","tap water","jeans","oxygen","the calendar","reply guys","mondays","your favourite thing"];
+  var verbs = ["is overrated","was a mistake","is a psyop","peaked in 2014","is mid actually","is propaganda","should apologise to me specifically","is cope"];
+  var closers = ["and I won't be taking questions (nobody asked).","🤨","change my mind (you can't, I'll just block you).","screenshot this so you remember I was wrong.","anyway goodnight, ignore the 0 likes.","it's satire if I lose."];
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  document.getElementById("genBtn").addEventListener("click", function(){
+    var out = document.getElementById("takeOut");
+    out.style.opacity = .15;
+    setTimeout(function(){
+      out.innerHTML = "<span class='q'>“</span>"+pick(openers)+" "+pick(subjects)+" "+pick(verbs)+" — "+pick(closers)+"<span class='q'>”</span>";
+      out.style.opacity = 1;
+    }, 110);
+  });
+
+  // Bingo
+  var squares = [
+    "Posts bait, refreshes for 2h","“Just asking questions”","Replies only with 🤨",
+    "Calls his L 'satire'","Starts beef nobody wanted","Quote-tweets to cope",
+    "Same take, 4th time","Blocks the winner","Mistakes attention for respect"
+  ];
+  var grid = document.getElementById("bingo"), msg = document.getElementById("bingoMsg");
+  var state = squares.map(function(){return false;});
+  squares.forEach(function(txt,i){
+    var c = document.createElement("div");
+    c.className = "cell"; c.textContent = txt;
+    c.addEventListener("click", function(){ state[i]=!state[i]; c.classList.toggle("on",state[i]); checkBingo(); });
+    grid.appendChild(c);
+  });
+  var lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function checkBingo(){
+    var win = lines.some(function(l){ return l.every(function(i){return state[i];}); });
+    msg.textContent = win ? "BINGO. Predictable to the point of parody. He'd call this 'engagement.'" : "";
+  }
+})();
+</script>
+</body>
+</html>
